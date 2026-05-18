@@ -411,7 +411,7 @@ export function ExecutiveAnalyticsBoard() {
     >
       <div
         key={revision}
-        className="grid min-h-0 grid-cols-[2fr_1fr_1fr] items-stretch gap-3 motion-safe:animate-in motion-safe:fade-in-0 motion-safe:duration-300"
+        className="grid min-h-0 grid-cols-[2.2fr_1fr_1fr] items-stretch gap-4 motion-safe:animate-in motion-safe:fade-in-0 motion-safe:duration-300"
       >
         <PlanFactCard data={data} revision={revision} />
         <SalesStructureCard key={revision} data={data} revision={revision} />

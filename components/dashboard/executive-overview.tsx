@@ -8,7 +8,6 @@ import { EnterpriseKpiCard } from "@/components/dashboard/executive/enterprise-k
 import { FinancialEcosystemBlock } from "@/components/dashboard/executive/financial-ecosystem";
 import { MarketPreviewBlock } from "@/components/dashboard/executive/market-preview";
 import { O2oFunnelBlock } from "@/components/dashboard/executive/o2o-funnel";
-import { RussiaMapPreviewBlock } from "@/components/dashboard/executive/russia-map-preview";
 import { ExecutiveAnalyticsBoard } from "@/components/dashboard/executive/executive-analytics-board";
 import {
   EXECUTIVE_OVERVIEW_BRAND_TABS,
@@ -26,7 +25,7 @@ export function ExecutiveOverview() {
   const brandKey = `${activeBrand}-overview-kpi`;
 
   return (
-    <div className="mx-auto min-w-0 max-w-[1920px] space-y-6 px-6 py-6 pb-16 motion-safe:animate-in motion-safe:fade-in-0 motion-safe:duration-300">
+    <div className="mx-auto min-w-0 max-w-[1920px] space-y-5 px-6 py-6 pb-16 motion-safe:animate-in motion-safe:fade-in-0 motion-safe:duration-300">
       <div className="flex justify-end border-b border-white/[0.05] pb-3">
         <p className="text-[11px] text-muted-foreground">
           Updated 2 min ago · RU
@@ -85,12 +84,10 @@ export function ExecutiveOverview() {
 
       <ExecutiveAnalyticsBoard />
 
-      <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1.22fr)_minmax(0,0.78fr)] xl:gap-7">
         <DealerPerformanceBlock />
         <O2oFunnelBlock />
       </div>
-
-      <RussiaMapPreviewBlock />
 
       <FinancialEcosystemBlock />
       <CustomerLifecycleBlock />
