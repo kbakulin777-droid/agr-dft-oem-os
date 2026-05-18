@@ -1,10 +1,11 @@
 "use client";
 
-import { ChevronRight, Search, Shield } from "lucide-react";
+import { ChevronRight, Search, Shield, X } from "lucide-react";
 
 import { useDashboardFilters } from "@/components/dashboard/dashboard-provider";
 import { SidebarBranding } from "@/components/dashboard/sidebar-branding";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
 import {
@@ -23,10 +24,22 @@ function badgeClassForVariant(variant: NavBadgeVariant | undefined) {
 }
 
 export function DashboardSidebar() {
-  const { activeModule, setActiveModule } = useDashboardFilters();
+  const { activeModule, setActiveModule, setMobileSidebarOpen } =
+    useDashboardFilters();
 
   return (
-    <aside className="flex h-full min-h-0 w-[248px] shrink-0 flex-col border-r border-border/60 bg-sidebar">
+    <aside className="relative flex h-full min-h-0 w-full flex-col border-r border-border/60 bg-sidebar lg:w-[248px] lg:min-w-[248px]">
+      <Button
+        type="button"
+        variant="ghost"
+        size="icon"
+        className="absolute right-2 top-4 z-10 h-10 w-10 text-muted-foreground hover:bg-white/[0.06] hover:text-foreground lg:hidden"
+        aria-label="Close menu"
+        onClick={() => setMobileSidebarOpen(false)}
+      >
+        <X className="size-5" strokeWidth={1.75} />
+      </Button>
+
       <div className="border-b border-border/60">
         <SidebarBranding />
       </div>
@@ -37,7 +50,7 @@ export function DashboardSidebar() {
           <input
             type="search"
             placeholder="Search dealers, VIN…"
-            className="h-8 w-full rounded-md border border-border/60 bg-white/[0.03] pl-8 text-[12px] outline-none transition-colors focus:border-blue-500/40 focus:ring-1 focus:ring-blue-500/20"
+            className="h-10 w-full rounded-md border border-border/60 bg-white/[0.03] pl-8 text-[13px] outline-none transition-colors focus:border-blue-500/40 focus:ring-1 focus:ring-blue-500/20 md:h-8 md:text-[12px]"
           />
         </div>
       </div>
@@ -53,7 +66,7 @@ export function DashboardSidebar() {
                 type="button"
                 onClick={() => setActiveModule(item.id)}
                 className={cn(
-                  "group flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[13px] font-medium transition-all",
+                  "group flex w-full min-h-11 items-center gap-2.5 rounded-lg px-2.5 py-2.5 text-left text-[13px] font-medium transition-all md:min-h-0 md:py-2",
                   isActive
                     ? "bg-white/[0.06] text-foreground shadow-[inset_2px_0_0_0] shadow-blue-500/70"
                     : "text-muted-foreground hover:bg-white/[0.04] hover:text-foreground"

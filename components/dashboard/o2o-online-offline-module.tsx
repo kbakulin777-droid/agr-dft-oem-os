@@ -46,9 +46,9 @@ export function O2oOnlineOfflineModule() {
   }, [row]);
 
   return (
-    <div className="mx-auto min-h-0 min-w-[1080px] max-w-[1920px] space-y-6 px-6 py-6 pb-16 motion-safe:animate-in motion-safe:fade-in-0 motion-safe:duration-300">
+    <div className="mx-auto min-h-0 min-w-0 max-w-[1920px] space-y-5 px-4 py-5 pb-14 motion-safe:animate-in motion-safe:fade-in-0 motion-safe:duration-300 md:space-y-6 md:px-6 md:py-6 md:pb-16">
       <header className="border-b border-white/[0.06] pb-5">
-        <div className="flex items-start justify-between gap-6">
+        <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between md:gap-6">
           <div className="min-w-0 space-y-2">
             <div className="flex items-center gap-2 text-muted-foreground/80">
               <span className="flex size-7 items-center justify-center rounded-md border border-blue-500/25 bg-blue-500/[0.07] text-blue-300/90">
@@ -75,14 +75,14 @@ export function O2oOnlineOfflineModule() {
               .
             </p>
           </div>
-          <p className="shrink-0 pt-8 text-[11px] text-muted-foreground">
+          <p className="shrink-0 text-[11px] text-muted-foreground md:pt-8">
             Updated 2 min ago · RU
           </p>
         </div>
       </header>
 
       <div
-        className="flex flex-wrap overflow-x-auto rounded-lg border border-white/[0.07] bg-white/[0.02]"
+        className="flex snap-x snap-mandatory flex-nowrap items-stretch gap-0 overflow-x-auto rounded-lg border border-white/[0.07] bg-white/[0.02]"
         role="tablist"
         aria-label="Brand filter"
       >
@@ -96,7 +96,7 @@ export function O2oOnlineOfflineModule() {
               aria-selected={isActive}
               onClick={() => setTabBrand(b.id)}
               className={cn(
-                "shrink-0 px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.12em] transition-all duration-300",
+                "shrink-0 snap-start px-4 py-3 text-[10px] font-semibold uppercase tracking-[0.12em] transition-all duration-300 sm:py-2.5",
                 "border-r border-white/[0.06] last:border-r-0",
                 isActive
                   ? "bg-white/[0.09] text-foreground shadow-[inset_0_-2px_0_0] shadow-blue-500/75"
@@ -112,7 +112,7 @@ export function O2oOnlineOfflineModule() {
       {/* Hero KPI */}
       <section
         aria-labelledby="o2o-hero-heading"
-        className="relative overflow-hidden rounded-xl border border-white/[0.08] bg-gradient-to-br from-white/[0.05] via-white/[0.02] to-transparent p-8 shadow-[inset_0_1px_0_0] shadow-white/[0.06]"
+        className="relative overflow-hidden rounded-xl border border-white/[0.08] bg-gradient-to-br from-white/[0.05] via-white/[0.02] to-transparent p-5 shadow-[inset_0_1px_0_0] shadow-white/[0.06] sm:p-8"
       >
         <div className="pointer-events-none absolute -right-24 -top-24 size-[420px] rounded-full bg-blue-500/[0.06] blur-3xl" />
         <div className="pointer-events-none absolute -bottom-32 -left-16 size-[360px] rounded-full bg-emerald-500/[0.05] blur-3xl" />

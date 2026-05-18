@@ -6,6 +6,7 @@
  */
 import {
   createContext,
+  useCallback,
   useContext,
   useMemo,
   useState,
@@ -31,6 +32,8 @@ type DashboardFiltersContextValue = {
   setDateRange: (range: DateRangeId) => void;
   activeModule: DashboardNavId;
   setActiveModule: (id: DashboardNavId) => void;
+  mobileSidebarOpen: boolean;
+  setMobileSidebarOpen: (open: boolean) => void;
 };
 
 const DashboardFiltersContext =
@@ -40,7 +43,14 @@ export function DashboardProvider({ children }: { children: ReactNode }) {
   const [brand, setBrand] = useState<BrandId>("all");
   const [region, setRegion] = useState<RegionId>("all");
   const [dateRange, setDateRange] = useState<DateRangeId>("may-2026");
-  const [activeModule, setActiveModule] = useState<DashboardNavId>("executive");
+  const [activeModule, setActiveModuleState] =
+    useState<DashboardNavId>("executive");
+  const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
+
+  const setActiveModule = useCallback((id: DashboardNavId) => {
+    setActiveModuleState(id);
+    setMobileSidebarOpen(false);
+  }, []);
 
   const value = useMemo(
     () => ({
@@ -54,8 +64,17 @@ export function DashboardProvider({ children }: { children: ReactNode }) {
       setDateRange,
       activeModule,
       setActiveModule,
+      mobileSidebarOpen,
+      setMobileSidebarOpen,
     }),
-    [brand, region, dateRange, activeModule]
+    [
+      brand,
+      region,
+      dateRange,
+      activeModule,
+      setActiveModule,
+      mobileSidebarOpen,
+    ]
   );
 
   return (

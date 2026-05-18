@@ -103,7 +103,12 @@ function PlanFactCard({
     "grid-cols-[minmax(6.5rem,1.2fr)_minmax(4rem,0.78fr)_minmax(4rem,0.78fr)_minmax(4rem,0.78fr)_minmax(7rem,1fr)]";
 
   return (
-    <div className={cn("flex h-full min-h-[432px] flex-col p-4", boardShell)}>
+    <div
+      className={cn(
+        "flex min-h-[300px] flex-col p-3 sm:p-4 lg:min-h-[432px]",
+        boardShell
+      )}
+    >
       <div className="border-b border-white/[0.06] pb-3">
         <h2 className="text-[13px] font-semibold tracking-tight text-zinc-100">
           Plan vs actual vs forecast
@@ -113,13 +118,14 @@ function PlanFactCard({
         </p>
       </div>
 
-      <div className="mt-3 min-h-0 flex-1 overflow-auto">
-        <div
-          className={cn(
-            "grid items-center gap-x-2 gap-y-0 border-b border-white/[0.05] pb-2 text-[10px] font-medium uppercase tracking-[0.12em] text-zinc-500",
-            gridTemplate
-          )}
-        >
+      <div className="mt-3 min-h-0 flex-1 overflow-x-auto overflow-y-auto">
+        <div className="min-w-[520px]">
+          <div
+            className={cn(
+              "grid items-center gap-x-2 gap-y-0 border-b border-white/[0.05] pb-2 text-[10px] font-medium uppercase tracking-[0.12em] text-zinc-500",
+              gridTemplate
+            )}
+          >
           <span className="pl-0.5">Metric</span>
           <span className="text-right">Plan</span>
           <span className="text-right">Actual</span>
@@ -158,6 +164,7 @@ function PlanFactCard({
             </div>
           ))}
         </div>
+        </div>
       </div>
     </div>
   );
@@ -179,22 +186,27 @@ function SalesStructureCard({
   );
 
   return (
-    <div className={cn("flex h-full min-h-[432px] flex-col p-4", boardShell)}>
-      <div className="flex flex-wrap items-start justify-between gap-2 border-b border-white/[0.06] pb-3">
-        <div>
+    <div
+      className={cn(
+        "flex min-h-[320px] flex-col p-3 sm:p-4 lg:min-h-[432px]",
+        boardShell
+      )}
+    >
+      <div className="flex flex-col gap-3 border-b border-white/[0.06] pb-3 sm:flex-row sm:items-start sm:justify-between sm:gap-2">
+        <div className="min-w-0">
           <h2 className="text-[13px] font-semibold tracking-tight text-zinc-100">
             Sales mix
           </h2>
           <p className="mt-0.5 text-[10.5px] text-zinc-500">Segments and geography</p>
         </div>
-        <div className="flex shrink-0 rounded-md border border-white/[0.08] bg-black/25 p-0.5">
+        <div className="flex min-w-0 flex-1 flex-wrap gap-1 rounded-md border border-white/[0.08] bg-black/25 p-0.5 sm:flex-initial sm:justify-end">
           {STRUCTURE_TABS.map((t) => (
             <button
               key={t.id}
               type="button"
               onClick={() => setTab(t.id)}
               className={cn(
-                "rounded-[6px] px-2 py-1 text-[10px] font-medium transition-colors",
+                "min-h-9 flex-1 rounded-[6px] px-2 py-2 text-[10px] font-medium transition-colors sm:min-h-0 sm:flex-none sm:px-2 sm:py-1",
                 tab === t.id
                   ? "bg-blue-500/[0.14] text-zinc-100 shadow-[inset_0_-1px_0_0_rgba(59,130,246,0.55)]"
                   : "text-zinc-500 hover:bg-white/[0.04] hover:text-zinc-200"
@@ -208,8 +220,8 @@ function SalesStructureCard({
 
       <div className="mt-3 min-h-0 flex-1">
         {tab === "customer" && (
-          <div className="flex h-[240px] min-h-[220px] gap-3">
-            <div className="relative min-w-0 flex-[1.05]">
+          <div className="flex flex-col gap-4 md:h-[240px] md:min-h-[220px] md:flex-row md:gap-3">
+            <div className="relative mx-auto h-[200px] w-full max-w-[280px] min-w-0 md:mx-0 md:h-full md:max-w-none md:flex-[1.05]">
               <ResponsiveContainer width="100%" height="100%">
                 <PieChart margin={{ top: 4, right: 4, bottom: 4, left: 4 }}>
                   <Pie
@@ -243,7 +255,7 @@ function SalesStructureCard({
               </div>
             </div>
 
-            <div className="flex w-[44%] shrink-0 flex-col justify-center gap-3 border-l border-white/[0.06] pl-3">
+            <div className="flex w-full shrink-0 flex-col justify-center gap-3 border-t border-white/[0.06] pt-3 md:w-[44%] md:border-l md:border-t-0 md:pl-3 md:pt-0">
               <div>
                 <p className="text-[9px] font-medium uppercase tracking-wide text-zinc-500">
                   Corp. / retail
@@ -375,7 +387,12 @@ function TopModelsCard({
   revision: string;
 }) {
   return (
-    <div className={cn("flex h-full min-h-[432px] flex-col p-4", boardShell)}>
+    <div
+      className={cn(
+        "flex min-h-[300px] flex-col p-3 sm:p-4 lg:min-h-[432px]",
+        boardShell
+      )}
+    >
       <div className="border-b border-white/[0.06] pb-3">
         <h2 className="text-[13px] font-semibold tracking-tight text-zinc-100">
           Top 5 models by retail sales
@@ -407,11 +424,11 @@ export function ExecutiveAnalyticsBoard() {
   return (
     <section
       aria-label="Analytics row: plan, sales mix, top models"
-      className="rounded-[12px] border border-white/[0.07] bg-gradient-to-b from-[#12141a] via-[#0f1116] to-[#0c0e12] p-3 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.04)]"
+      className="rounded-[12px] border border-white/[0.07] bg-gradient-to-b from-[#12141a] via-[#0f1116] to-[#0c0e12] p-2 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.04)] sm:p-3"
     >
       <div
         key={revision}
-        className="grid min-h-0 grid-cols-[2.2fr_1fr_1fr] items-stretch gap-4 motion-safe:animate-in motion-safe:fade-in-0 motion-safe:duration-300"
+        className="grid min-h-0 grid-cols-1 items-stretch gap-3 motion-safe:animate-in motion-safe:fade-in-0 motion-safe:duration-300 lg:grid-cols-[2.2fr_1fr_1fr] lg:gap-4"
       >
         <PlanFactCard data={data} revision={revision} />
         <SalesStructureCard key={revision} data={data} revision={revision} />

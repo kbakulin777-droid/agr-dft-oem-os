@@ -21,6 +21,12 @@ export const metadata: Metadata = {
     "Partner OEM operating system: sales, finance, dealer network, and funnel intelligence",
 };
 
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#0a0c10",
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{

@@ -38,7 +38,7 @@ export function DealerPerformanceBlock() {
         className="grid grid-cols-12 gap-5 motion-safe:animate-in motion-safe:fade-in-0 motion-safe:duration-300"
       >
         <div className="col-span-12 overflow-x-auto lg:col-span-8">
-          <table className="w-full text-[11px]">
+          <table className="w-full min-w-[480px] text-[11px]">
             <thead>
               <tr className="border-b border-border/40 text-left text-muted-foreground">
                 <th className="pb-2 font-medium">Holding</th>

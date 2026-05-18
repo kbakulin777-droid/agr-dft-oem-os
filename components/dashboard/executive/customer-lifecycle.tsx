@@ -21,7 +21,7 @@ export function CustomerLifecycleBlock() {
     >
       <div
         key={brand}
-        className="grid grid-cols-5 gap-4 motion-safe:animate-in motion-safe:fade-in-0 motion-safe:duration-300"
+        className="grid grid-cols-1 gap-3 motion-safe:animate-in motion-safe:fade-in-0 motion-safe:duration-300 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 lg:gap-4"
       >
         {metrics.map((m) => (
           <div

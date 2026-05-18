@@ -7,7 +7,7 @@ import { BrainCircuit } from "lucide-react";
  */
 export function AiRecommendationsPlaceholder() {
   return (
-    <div className="flex min-h-[min(640px,calc(100dvh-10rem))] w-full flex-col items-center justify-center bg-background px-6 py-16">
+    <div className="flex min-h-[min(560px,calc(100dvh-8rem))] w-full flex-col items-center justify-center bg-background px-4 py-12 sm:px-6 sm:py-16">
       <div className="relative flex max-w-md flex-col items-center text-center">
         <div
           className="pointer-events-none absolute -inset-24 rounded-full bg-amber-950/[0.35] blur-3xl"

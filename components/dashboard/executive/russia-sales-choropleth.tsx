@@ -75,8 +75,9 @@ export function RussiaSalesChoropleth() {
     if (!el) return;
     const measure = () => {
       const r = el.getBoundingClientRect();
-      const w = Math.max(280, Math.floor(r.width));
-      const h = Math.max(320, Math.floor(r.height));
+      const narrow = r.width < 640;
+      const w = Math.max(narrow ? 240 : 280, Math.floor(r.width));
+      const h = Math.max(narrow ? 220 : 300, Math.floor(r.height));
       setSize({ w, h });
     };
     measure();
@@ -171,7 +172,7 @@ export function RussiaSalesChoropleth() {
             type="button"
             onClick={() => setMetric(m)}
             className={cn(
-              "rounded-full border px-2.5 py-1 text-[10px] font-medium tracking-wide transition-colors",
+              "min-h-9 rounded-full border px-3 py-2 text-[10px] font-medium tracking-wide transition-colors md:min-h-0 md:px-2.5 md:py-1",
               metric === m
                 ? "border-cyan-400/35 bg-cyan-500/10 text-cyan-100"
                 : "border-border/50 bg-black/20 text-muted-foreground hover:border-white/15 hover:text-foreground/90"
@@ -182,10 +183,10 @@ export function RussiaSalesChoropleth() {
         ))}
       </div>
 
-      <div className="grid min-h-[420px] gap-5 lg:grid-cols-[7fr_3fr] lg:gap-6">
+      <div className="grid min-h-0 gap-4 sm:gap-5 lg:grid-cols-[7fr_3fr] lg:gap-6">
         <div
           ref={mapAreaRef}
-          className="relative overflow-hidden rounded-lg border border-border/35 bg-gradient-to-b from-[#0c1018] via-[#0a0d12] to-[#080b10] shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]"
+          className="relative min-h-[240px] overflow-hidden rounded-lg border border-border/35 bg-gradient-to-b from-[#0c1018] via-[#0a0d12] to-[#080b10] shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] md:min-h-[360px] lg:min-h-[420px]"
         >
           <div
             className="pointer-events-none absolute inset-0 opacity-[0.06]"
@@ -195,11 +196,11 @@ export function RussiaSalesChoropleth() {
             }}
           />
           {loadError ? (
-            <div className="flex h-full min-h-[320px] items-center justify-center px-4 text-center text-[12px] text-muted-foreground">
+            <div className="flex h-full min-h-[200px] items-center justify-center px-4 text-center text-[12px] text-muted-foreground md:min-h-[280px]">
               {loadError}
             </div>
           ) : !fc || !pathGen ? (
-            <div className="flex h-full min-h-[320px] items-center justify-center text-[11px] text-muted-foreground">
+            <div className="flex h-full min-h-[200px] items-center justify-center text-[11px] text-muted-foreground md:min-h-[280px]">
               Loading map…
             </div>
           ) : (
@@ -207,7 +208,7 @@ export function RussiaSalesChoropleth() {
               width="100%"
               height="100%"
               viewBox={`0 0 ${size.w} ${size.h}`}
-              className="relative z-[1] block h-[min(52vh,440px)] w-full touch-manipulation"
+              className="relative z-[1] block h-[min(38vh,300px)] w-full touch-manipulation sm:h-[min(44vh,380px)] lg:h-[min(52vh,440px)]"
               role="img"
               aria-label="Sales intensity map by Russian region"
               onMouseLeave={() => {
@@ -305,7 +306,7 @@ export function RussiaSalesChoropleth() {
                   <button
                     type="button"
                     className={cn(
-                      "flex w-full items-center gap-2 rounded-md border px-2 py-1.5 text-left transition-colors",
+                      "flex w-full min-h-11 items-center gap-2 rounded-md border px-2 py-2.5 text-left transition-colors md:min-h-0 md:py-1.5",
                       active
                         ? "border-cyan-400/30 bg-cyan-500/5"
                         : "border-transparent hover:border-border/40 hover:bg-white/[0.03]"

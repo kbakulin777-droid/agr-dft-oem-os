@@ -20,7 +20,7 @@ export function FinancialEcosystemBlock() {
     >
       <div
         key={brand}
-        className="grid grid-cols-4 gap-4 motion-safe:animate-in motion-safe:fade-in-0 motion-safe:duration-300"
+        className="grid grid-cols-1 gap-3 motion-safe:animate-in motion-safe:fade-in-0 motion-safe:duration-300 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4"
       >
         {items.map((item) => (
           <div

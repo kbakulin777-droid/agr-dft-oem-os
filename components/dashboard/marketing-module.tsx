@@ -114,7 +114,7 @@ export function MarketingModule() {
   const maxFunnel = MARKETING_FUNNEL[0]?.raw ?? 1;
 
   return (
-    <div className="mx-auto min-w-0 max-w-[1920px] space-y-4 px-6 py-5 pb-12 motion-safe:animate-in motion-safe:fade-in-0 motion-safe:duration-300">
+    <div className="mx-auto min-w-0 max-w-[1920px] space-y-4 px-4 py-5 pb-12 motion-safe:animate-in motion-safe:fade-in-0 motion-safe:duration-300 md:px-6 md:py-5">
       <div className="flex flex-wrap items-start justify-between gap-4 border-b border-white/[0.07] pb-4">
         <div className="min-w-0 space-y-1.5">
           <div className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.16em] text-muted-foreground/80">
@@ -145,7 +145,7 @@ export function MarketingModule() {
       </div>
 
       <div
-        className="flex flex-wrap items-stretch gap-0 overflow-x-auto rounded-lg border border-white/[0.07] bg-white/[0.02]"
+        className="flex snap-x snap-mandatory flex-nowrap items-stretch gap-0 overflow-x-auto rounded-lg border border-white/[0.07] bg-white/[0.02]"
         role="tablist"
         aria-label="Brand filter (marketing)"
       >
@@ -159,7 +159,7 @@ export function MarketingModule() {
               aria-selected={isActive}
               onClick={() => setBrand(b.id as BrandId)}
               className={cn(
-                "shrink-0 px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.14em] transition-colors",
+                "shrink-0 snap-start px-4 py-3 text-[10px] font-semibold uppercase tracking-[0.14em] transition-colors sm:py-2.5",
                 "border-r border-white/[0.06] last:border-r-0",
                 isActive
                   ? "bg-white/[0.08] text-foreground"
@@ -275,7 +275,7 @@ export function MarketingModule() {
               <article
                 key={cr.id}
                 className={cn(
-                  "group relative flex h-[248px] flex-col overflow-hidden rounded-xl border transition-all duration-300",
+                  "group relative flex min-h-[200px] flex-col overflow-hidden rounded-xl border transition-all duration-300 md:h-[248px]",
                   "border-white/[0.08] bg-[#0b0d12]",
                   "hover:-translate-y-1 hover:border-white/[0.14] hover:shadow-[0_20px_48px_-24px_rgba(0,0,0,0.9)]",
                   emphasize &&
@@ -352,7 +352,7 @@ export function MarketingModule() {
         </div>
       </PanelCard>
 
-      <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <PanelCard
           title="Dealer performance on marketing traffic"
           description="Campaign leads · outbound contact · visits · deliveries · O2O · CAC · NPS"
